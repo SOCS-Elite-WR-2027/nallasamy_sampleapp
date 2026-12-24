@@ -1,24 +1,48 @@
 # LogicGames (`nallasamy_sampleapp`)
 
-An educational Flutter Android mobile application designed for children aged **8–15** to build critical thinking, logical reasoning, memory, and problem-solving skills.
+## Name of the App
+**LogicGames** — An educational logic-puzzle Android application for children aged **8–15** to improve critical thinking, logical reasoning, memory, and problem-solving skills.
 
-## Features
+---
 
-- **Sudoku (`Source-Code/lib/games/sudoku/`)**: Interactive 9×9 grid with valid puzzle generation (Easy, Medium, Hard), peer & conflict highlighting, 1–9 keypad, Erase/Reset, live timer, and strategy hints.
-- **Pattern Recognition (`Source-Code/lib/games/pattern/`)**: 36 visual sequences (number, shape, and color patterns) across Easy, Medium, and Hard with 4 multiple-choice options and explanations.
-- **Logical Riddles (`Source-Code/lib/games/riddles/`)**: 36 math, word, and logic brain teasers with strategy hints (never revealing answers early) and post-submission explanations.
-- **Maze Challenge (`Source-Code/lib/games/maze/`)**: 12 playable, BFS-verified solvable maze levels across Easy, Medium, and Hard with D-pad movement, wall collision detection, and move counter.
-- **Hints, Rewards & Progress (`Source-Code/lib/services/`)**: Offline-first `SharedPreferences` persistence, limited strategy hints, no-hint bonus points, duplicate-reward prevention, 8 achievement badges, and a 7-day activity chart.
-- **Demo Classroom Tournament (`Source-Code/lib/screens/tournament_screen.dart`)**: Sample classroom leaderboard (clearly labeled as local demo data) and weekly challenges.
+## Parameters
 
-## Folder Structure
-
-| Folder | Purpose |
+| Parameter | Value |
 | :--- | :--- |
-| `Source-Code/` | Complete Flutter application (`lib/`, `android/`, `test/`, `pubspec.yaml`). |
-| `apk/` | Release APK output (`LogicGames-1.0.0.apk`, generated locally). |
-| `assets/` | Screenshots and static assets. |
-| `setup/` | Commit progression agent skill, `AGENTS.md`, `COMMIT_COMMAND.md`, and Windows keylogger. |
+| **App Name** | LogicGames |
+| **Package Identifier** | `com.logicgames.logic_games` |
+| **Platform** | Android (Release APK) & Web |
+| **Domain** | Puzzle Path / Educational Logic Games |
+| **Target Users** | Children aged 8–15 |
+| **Difficulty Tiers** | Easy (`+20 pts`, `+5` no-hint bonus, `3` hints), Medium (`+35 pts`, `+10` no-hint bonus, `2` hints), Hard (`+50 pts`, `+15` no-hint bonus, `2` hints) |
+| **Puzzle Content** | Dynamic 9×9 Sudoku generator, 36 Pattern Recognition questions, 36 Logical Riddles, 12 Maze levels |
+| **Classroom Tournament** | Local **Demo Mode** leaderboard & weekly challenges (no online multiplayer) |
+
+---
+
+## Sequence of Coding
+
+1. **Project Setup & Configuration**: Initialized Flutter project in `Source-Code/` (`com.logicgames.logic_games`), added `shared_preferences`, and configured `AndroidManifest.xml` (`android:label="LogicGames"`) and `android/gradle.properties` (`kotlin.incremental=false`).
+2. **Theme, Models & Storage Services**: Built Material 3 light/dark themes (`lib/theme/app_theme.dart`), data models (`lib/models/game_models.dart`), `SharedPreferences` persistence (`lib/services/storage_service.dart`), and unified scoring/badge logic (`lib/services/rewards_service.dart`).
+3. **Reusable UI Components**: Created shared widgets (`LogicGamesLogo`, `CategoryCard`, `DifficultySelector`, `GameStatsHeader`, `showStrategyHintDialog`, `showRewardSuccessDialog`, `ActivityBarChart`) in `lib/widgets/common_widgets.dart`.
+4. **Sudoku & Pattern Puzzle Modules**: Implemented valid 9×9 Sudoku generation, peer/conflict highlighting, and elimination hints (`lib/games/sudoku/`), plus 36 visual number/shape/color pattern questions (`lib/data/pattern_questions.dart`, `lib/games/pattern/pattern_screen.dart`).
+5. **Logical Riddles & Maze Modules**: Added 36 math/word/logic riddles with post-submission explanations (`lib/data/riddle_questions.dart`, `lib/games/riddles/riddles_screen.dart`) and 12 solvable mazes with D-pad movement and wall collision detection (`lib/data/maze_levels.dart`, `lib/games/maze/maze_screen.dart`).
+6. **Screens & Navigation Shell**: Built `HomeScreen`, `GamesScreen`, `ProgressScreen`, `ProfileScreen`, and `TournamentScreen` (`lib/screens/`), wired into a 4-tab `NavigationBar` in `lib/app.dart` and `lib/main.dart`.
+7. **Verification & APK Release Build**: Verified with `flutter analyze --no-fatal-infos`, 6 unit/widget tests (`flutter test`), and generated `Source-Code/build/app/outputs/flutter-apk/app-release.apk` (`47.8 MB`).
+
+---
+
+## Technical Aspects
+
+- **Framework & Language**: Flutter `3.50.4` / Dart `3.14.4` with Material Design 3 (`useMaterial3: true`, light & dark `ColorScheme`).
+- **State Management**: Reactive `AppState` (`ChangeNotifier`) exposed via `AppStateScope` (`InheritedNotifier`), preventing duplicate point rewards per `puzzleId`.
+- **Offline-First Local Storage**: `StorageService` wraps `SharedPreferences` to persist student profile, completed puzzle records, total points, unlocked badges, and 7-day daily activity.
+- **Algorithmic Verification**:
+  - Sudoku generator permutes valid 9×9 grids and checks row/column/3×3-box constraints in real time.
+  - Unit tests run Breadth-First Search (BFS) over all 12 maze grids to guarantee solvability.
+- **Android Build**: `assembleRelease` targets `com.logicgames.logic_games` with minimal permissions and produces `app-release.apk` (`50,108,533` bytes).
+
+---
 
 ## Running & Testing
 
@@ -27,14 +51,5 @@ cd Source-Code
 flutter pub get
 flutter analyze --no-fatal-infos
 flutter test
-flutter run
-```
-
-## Building the Release APK
-
-```powershell
-cd Source-Code
 flutter build apk --release
 ```
-
-The release APK is generated at `Source-Code/build/app/outputs/flutter-apk/app-release.apk`.

@@ -4,6 +4,23 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [bcc1c73] - 2026-12-26 14:49:52 IST
+
+- **Progression**: `00ce214` --> `f34660a` --> `bcc1c73`
+- **Old Commit Hash**: `00ce214` (changelog commit: `f34660a`)
+- **New Commit Hash**: `bcc1c73`
+- **Timestamp (IST)**: `2026-12-26 14:49:52 IST`
+- **Commit Message**: `build(apk): add LogicGames-1.0.0.apk release binary`
+
+### Progression Summary
+Committed the LogicGames-1.0.0.apk release binary (47.8 MB) in apk/ per user request.
+
+### Keylogger Report
+setup/keylogger/Windows/logs/2026-12-24__12-45-02.log (529 bytes) remains the latest recorded keylogger session.
+No new keystrokes were appended for this release binary commit.
+
+---
+
 ## [00ce214] - 2026-12-26 14:31:36 IST
 
 - **Progression**: `a917cb3` --> `0fe92c3` --> `00ce214`

@@ -5,6 +5,48 @@
 
 ---
 
+## Overall View
+LogicGames is an offline-first mobile puzzle suite built with Flutter and Material Design 3. Upon opening the app, students see their personalized dashboard (avatar, nickname, classroom name, total points, and solved puzzle count) along with four color-coded puzzle categories—**Sudoku**, **Pattern Puzzle**, **Logic Riddles**, and **Maze Challenge**—and a 4-tab bottom navigation bar (`Home`, `Games`, `Progress`, `Profile`), plus a **Demo Mode** Classroom Tournament leaderboard.
+
+---
+
+## Features
+- **Sudoku Module**: Interactive 9×9 grid with dynamic puzzle generation across Easy (44 clues), Medium (35 clues), and Hard (28 clues), cell/peer highlighting, conflict detection, 1–9 keypad, Erase/Reset, live timer, and Naked Single / Elimination strategy hints.
+- **Pattern Recognition Module**: 36 visual sequences (12 Easy, 12 Medium, 12 Hard) covering number, shape, and color patterns with 4 multiple-choice options, strategy hints, and post-answer explanations.
+- **Logical Riddles Module**: 36 math, word, and logic brain teasers (12 Easy, 12 Medium, 12 Hard) with strategy hints that never spoil the answer and explanations revealed only after submission.
+- **Maze Challenge Module**: 12 playable, BFS-verified solvable mazes (4 Easy, 4 Medium, 4 Hard) with D-pad directional controls, wall collision detection, move counter, and reset.
+- **Unified Hints & Rewards**: Limited strategy hints per puzzle, no-hint bonus points, duplicate-reward prevention per `puzzleId`, and 8 unlockable achievement badges.
+- **Progress Dashboard & Profile**: 7-day daily activity bar chart, game-wise progress bars, difficulty-wise statistics, avatar/nickname/classroom editor, and light/dark theme toggle.
+- **Classroom Tournament (Demo Mode)**: Local sample leaderboard integrating the student's live score alongside weekly challenges.
+
+---
+
+## Outcome
+- Improves critical thinking, deductive reasoning, and pattern recognition for ages 8–15.
+- Encourages independent learning through strategy-teaching hints instead of direct answer reveals.
+- Tracks measurable daily and per-game progress offline across app restarts.
+- Promotes friendly classroom competition via weekly challenges and ranked demo leaderboards.
+
+---
+
+## Calculations
+
+### 1. Puzzle Scoring & No-Hint Bonus (`DifficultyMeta` & `AppState`)
+- **Total Points per New Completion:**
+  $$\text{Points Earned} = \text{Base Points} + \text{No-Hint Bonus}$$
+  - **Easy:** `20` base + `5` no-hint bonus = **`25 pts`** (max `3` hints)
+  - **Medium:** `35` base + `10` no-hint bonus = **`45 pts`** (max `2` hints)
+  - **Hard:** `50` base + `15` no-hint bonus = **`65 pts`** (max `2` hints)
+- **Hint Penalty:** Using 1 or more hints sets `No-Hint Bonus = 0` (awards Base Points only).
+- **Duplicate Prevention:** Re-solving an already completed `puzzleId` awards **`0 pts`**.
+
+### 2. Progress & Chart Ratios (`ProgressScreen` & `ActivityBarChart`)
+- **Game-Wise Completion Ratio:** `clamp(solvedCount / targetCount, 0.0, 1.0)` against targets: Sudoku (`10`), Pattern (`36`), Riddles (`36`), Maze (`12`).
+- **7-Day Activity Bar Height:** `0` puzzles → `8 px`; otherwise `clamp((dayCount / maxDayCount) * 82, 14, 82) px`.
+- **Sudoku Hint Constraint:** `candidates(r, c) = {1..9} \ (rowUsed ∪ colUsed ∪ boxUsed)` selects the empty cell with the fewest remaining candidates.
+
+---
+
 ## Parameters
 
 | Parameter | Value |

@@ -4,6 +4,23 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [18a9e2e] - 2026-12-26 15:26:44 IST
+
+- **Progression**: `3e11609` --> `cce59b8` --> `18a9e2e`
+- **Old Commit Hash**: `3e11609` (changelog commit: `cce59b8`)
+- **New Commit Hash**: `18a9e2e`
+- **Timestamp (IST)**: `2026-12-26 15:26:44 IST`
+- **Commit Message**: `docs(readme): add overall view, features, outcome, and calculations`
+
+### Progression Summary
+Added Overall View, Features, Outcome, and Calculations sections to README.md.
+
+### Keylogger Report
+setup/keylogger/Windows/logs/2026-12-24__18-30-29.log (1,105 bytes) remains the latest recorded keylogger session.
+No new keystrokes were appended for this documentation update.
+
+---
+
 ## [3e11609] - 2026-12-26 14:58:41 IST
 
 - **Progression**: `bcc1c73` --> `099bf17` --> `3e11609`
